@@ -9,228 +9,198 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101827;color:#f5f7fb;
+ margin:0;background:#101827;color:#fff;
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- height:100dvh;display:flex;flex-direction:column;
+ min-height:100vh;
 }
 header{
- height:65px;display:flex;align-items:center;
- justify-content:space-between;padding:0 17px;
- border-bottom:1px solid #273348;background:#111c2d;
+ padding:18px 16px;border-bottom:1px solid #263348;
+ display:flex;align-items:center;gap:12px;
 }
-.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
 .logo{
- width:36px;height:36px;border-radius:12px;
- background:linear-gradient(135deg,#3987ff,#7659e9);
- display:grid;place-items:center;font-weight:800;
+ width:44px;height:44px;border-radius:14px;
+ background:linear-gradient(135deg,#398cff,#7657ef);
+ display:flex;align-items:center;justify-content:center;
+ font-size:25px;font-weight:bold;
 }
-.status{font-size:11px;color:#9baac0;margin-top:3px}
-main{flex:1;min-height:0;display:flex;flex-direction:column}
-.toolbar{padding:13px 16px;border-bottom:1px solid #273348}
-select{
- width:100%;padding:12px;border-radius:12px;
- border:1px solid #35445d;background:#1a2940;
- color:white;font-size:14px;outline:none;
+.brand h1{font-size:19px;margin:0}
+.brand p{font-size:12px;color:#9eacc2;margin:5px 0 0}
+main{
+ max-width:850px;margin:auto;padding:20px 14px 120px;
 }
+.mode-title{font-size:14px;color:#aebbd0;margin-bottom:10px}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.mode{
+ background:#1c293d;color:#cbd5e1;border:1px solid #34445e;
+ padding:10px 12px;border-radius:10px;font-size:13px;
+}
+.mode.active{background:#234b83;color:white;border-color:#438df4}
 #chat{
- flex:1;overflow-y:auto;padding:18px 15px;
- display:flex;flex-direction:column;gap:16px;
+ margin-top:22px;display:flex;flex-direction:column;gap:14px;
 }
-.welcome{text-align:center;margin:auto 0;color:#aab8cc}
-.welcome h1{font-size:25px;color:white;margin-bottom:9px}
-.welcome p{font-size:14px;line-height:1.7}
-.message{display:flex;gap:9px;max-width:100%}
-.avatar{
- flex:0 0 32px;height:32px;border-radius:11px;
- background:#344d78;display:grid;place-items:center;
- font-size:13px;font-weight:bold;
+.msg{
+ max-width:88%;padding:13px 15px;border-radius:15px;
+ line-height:1.7;font-size:15px;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-.message.user{flex-direction:row-reverse}
-.message.user .avatar{background:#426bd0}
-.bubble{
- max-width:82%;padding:12px 14px;border-radius:14px;
- background:#1d2b40;font-size:15px;line-height:1.7;
- white-space:pre-wrap;overflow-wrap:anywhere;
+.user{align-self:flex-end;background:#2865b5}
+.ai{align-self:flex-start;background:#1d2a3e;border:1px solid #30415a}
+.welcome{
+ color:#aebbd0;text-align:center;padding:35px 10px;
+ line-height:1.8;font-size:14px;
 }
-.user .bubble{background:#2854a0}
-footer{padding:12px 14px 18px;border-top:1px solid #273348}
-.input-area{
- display:flex;gap:9px;align-items:flex-end;
- background:#1a2940;border:1px solid #35445d;
- border-radius:16px;padding:9px;
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#101827;border-top:1px solid #263348;
+ padding:12px 14px calc(12px + env(safe-area-inset-bottom));
 }
+.input-area{max-width:850px;margin:auto;display:flex;gap:9px}
 textarea{
- flex:1;resize:none;max-height:120px;min-height:42px;
- border:0;outline:0;background:transparent;color:white;
- font-size:15px;line-height:1.5;padding:9px;
+ flex:1;min-width:0;resize:none;height:48px;max-height:120px;
+ background:#1d2a3e;border:1px solid #354761;
+ border-radius:12px;padding:13px;color:white;
+ font-size:15px;outline:none;
 }
-textarea::placeholder{color:#8291a8}
+textarea:focus{border-color:#438df4}
 button{
- border:0;cursor:pointer;color:white;
+ border:0;border-radius:12px;background:#347fe0;color:white;
+ padding:0 19px;font-size:14px;font-weight:600;
 }
-#send{
- width:43px;height:43px;border-radius:12px;
- background:#3978ed;font-size:20px;
+button:disabled{opacity:.5}
+.tools{
+ max-width:850px;margin:8px auto 0;display:flex;
+ justify-content:space-between;color:#8fa0b8;font-size:12px;
 }
-#send:disabled{opacity:.5}
-.hint{text-align:center;font-size:11px;color:#7889a2;margin-top:9px}
-.clear{
- background:transparent;color:#9aabc4;font-size:13px;
-}
+.tools button{background:none;color:#9eacc2;padding:5px}
 </style>
 </head>
 <body>
 <header>
+ <div class="logo">李</div>
  <div class="brand">
-  <div class="logo">李</div>
-  <div>
-   李先生 AI
-   <div class="status">专业 · 严谨 · 准确</div>
-  </div>
+  <h1>李先生 AI</h1>
+  <p>专业 · 严谨 · 准确</p>
  </div>
- <button class="clear" id="clear">清空对话</button>
 </header>
 
 <main>
- <div class="toolbar">
-  <select id="mode">
-   <option value="自主模型">自主模型</option>
-   <option value="智能系统">智能系统</option>
-   <option value="独立训练实验室">独立训练实验室</option>
-  </select>
+ <div class="mode-title">选择 AI 工作模式</div>
+ <div class="modes">
+  <button class="mode active" data-mode="autonomous">自主模型</button>
+  <button class="mode" data-mode="intelligent">智能系统</button>
+  <button class="mode" data-mode="laboratory">独立训练实验室</button>
  </div>
-
- <section id="chat">
-  <div class="welcome" id="welcome">
-   <h1>你好，我是李先生 AI</h1>
-   <p>一个专业、严谨、准确的中文智能助手。<br>请输入问题，开始交流。</p>
+ <div id="chat">
+  <div class="welcome">
+   <div style="font-size:28px;margin-bottom:8px">你好，我是李先生 AI</div>
+   我会尽可能提供专业、严谨、准确的回答。<br>
+   请输入你的第一个问题。
   </div>
- </section>
+ </div>
 </main>
 
-<footer>
+<div class="bottom">
  <div class="input-area">
-  <textarea id="input" rows="1" placeholder="向李先生 AI 提问……"></textarea>
-  <button id="send">↑</button>
+  <textarea id="input" placeholder="向李先生 AI 提问..." rows="1"></textarea>
+  <button id="send">发送</button>
  </div>
- <div class="hint">李先生 AI · 智能助手</div>
-</footer>
+ <div class="tools">
+  <span id="status">等待提问</span>
+  <button id="clear">清空对话</button>
+ </div>
+</div>
 
 <script>
+const API_URL="https://li-xiansheng-ai-api.liusunyi14.workers.dev";
+
+let currentMode="autonomous";
+let history=[];
+
 const chat=document.getElementById("chat");
 const input=document.getElementById("input");
 const send=document.getElementById("send");
-const mode=document.getElementById("mode");
-const welcome=document.getElementById("welcome");
+const statusText=document.getElementById("status");
 
-const API_URL="";
+function addMessage(role,text){
+ const welcome=chat.querySelector(".welcome");
+ if(welcome) welcome.remove();
 
-let history=[];
-try{
- history=JSON.parse(localStorage.getItem("li_ai_history")||"[]");
-}catch(e){history=[];}
-
-function saveHistory(){
- localStorage.setItem("li_ai_history",JSON.stringify(history));
+ const div=document.createElement("div");
+ div.className="msg "+(role==="user"?"user":"ai");
+ div.textContent=text;
+ chat.appendChild(div);
+ window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
 }
 
-function addMessage(role,content){
- welcome.style.display="none";
- const item=document.createElement("div");
- item.className="message "+(role==="user"?"user":"assistant");
-
- const avatar=document.createElement("div");
- avatar.className="avatar";
- avatar.textContent=role==="user"?"我":"李";
-
- const bubble=document.createElement("div");
- bubble.className="bubble";
- bubble.textContent=content;
-
- item.appendChild(avatar);
- item.appendChild(bubble);
- chat.appendChild(item);
- chat.scrollTop=chat.scrollHeight;
-}
-
-function renderHistory(){
- chat.querySelectorAll(".message").forEach(x=>x.remove());
- if(history.length===0){
-  welcome.style.display="block";
-  return;
- }
- welcome.style.display="none";
- history.forEach(m=>addMessage(m.role,m.content));
-}
+document.querySelectorAll(".mode").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".mode").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  currentMode=button.dataset.mode;
+ });
+});
 
 async function sendMessage(){
- const text=input.value.trim();
- if(!text||send.disabled)return;
+ const message=input.value.trim();
+ if(!message||send.disabled)return;
 
  input.value="";
- input.style.height="42px";
- history.push({role:"user",content:text});
- addMessage("user",text);
- saveHistory();
+ addMessage("user",message);
 
- if(!API_URL){
-  const reply="前端界面已准备好，但 AI 后端尚未连接。下一步我们会搭建后端并接入 AI 模型。";
-  history.push({role:"assistant",content:reply});
-  addMessage("assistant",reply);
-  saveHistory();
-  return;
- }
-
+ history.push({role:"user",content:message});
  send.disabled=true;
- send.textContent="…";
+ statusText.textContent="李先生 AI 正在思考...";
 
  try{
   const response=await fetch(API_URL,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
-    message:text,
-    mode:mode.value,
+    message:message,
+    mode:currentMode,
     history:history.slice(-20)
    })
   });
 
-  if(!response.ok)throw new Error("服务器响应异常："+response.status);
   const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||data.message||"服务器请求失败，状态码："+response.status);
+  }
+
   const reply=data.reply||data.content;
+  if(typeof reply!=="string"||!reply.trim()){
+   throw new Error("服务器没有返回有效回答");
+  }
 
-  if(typeof reply!=="string")throw new Error("服务器返回格式不正确");
-
+  addMessage("assistant",reply);
   history.push({role:"assistant",content:reply});
-  addMessage("assistant",reply);
-  saveHistory();
+  statusText.textContent="回答完成";
+
  }catch(error){
-  const reply="连接失败："+error.message;
-  addMessage("assistant",reply);
+  const errorText="连接失败："+error.message;
+  addMessage("assistant",errorText);
+  history.pop();
+  statusText.textContent="连接异常";
  }finally{
   send.disabled=false;
-  send.textContent="↑";
  }
 }
 
 send.addEventListener("click",sendMessage);
-input.addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
+
+input.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey){
+  event.preventDefault();
   sendMessage();
  }
 });
-input.addEventListener("input",()=>{
- input.style.height="42px";
- input.style.height=Math.min(input.scrollHeight,120)+"px";
-});
+
 document.getElementById("clear").addEventListener("click",()=>{
- if(!confirm("确定清空全部对话吗？"))return;
  history=[];
- saveHistory();
- renderHistory();
+ chat.innerHTML='<div class="welcome"><div style="font-size:28px;margin-bottom:8px">你好，我是李先生 AI</div>对话已清空，可以开始新的提问。</div>';
+ statusText.textContent="等待提问";
 });
-renderHistory();
 </script>
 </body>
 </html>
