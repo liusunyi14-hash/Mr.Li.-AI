@@ -171,23 +171,6 @@ async function sendMessage(){
  input.value="";
  addMessage("user",message);
 
- // 隐藏彩蛋：专属问候
- const normalizedMessage=message
-  .toLowerCase()
-  .replace(/[，,]/g,",")
-  .replace(/\s+/g,"")
-  .trim();
-
- if(normalizedMessage==="hey,mr.li"){
-  const reply="是你吗？刘先生";
-  addMessage("assistant",reply);
-  history.push({role:"user",content:message});
-  history.push({role:"assistant",content:reply});
-  statusText.textContent="隐藏彩蛋已触发";
-  return;
- }
-
- // 正常 AI 对话
  history.push({role:"user",content:message});
  send.disabled=true;
 
