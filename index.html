@@ -121,6 +121,29 @@ const input=document.getElementById("input");
 const send=document.getElementById("send");
 const statusText=document.getElementById("status");
 
+// 思考时间计时器
+let thinkingTimer=null;
+let thinkingStartedAt=0;
+
+function formatThinkingTime(milliseconds){
+ const seconds=milliseconds/1000;
+ return seconds.toFixed(1)+" 秒";
+}
+
+function updateThinkingTime(){
+ const elapsed=Date.now()-thinkingStartedAt;
+ statusText.textContent=
+  "正在思考 · 已用时 "+formatThinkingTime(elapsed);
+}
+
+function stopThinkingTimer(){
+ if(thinkingTimer!==null){
+  clearInterval(thinkingTimer);
+  thinkingTimer=null;
+ }
+ return Date.now()-thinkingStartedAt;
+}
+
 function addMessage(role,text){
  const welcome=chat.querySelector(".welcome");
  if(welcome) welcome.remove();
@@ -149,7 +172,13 @@ async function sendMessage(){
 
  history.push({role:"user",content:message});
  send.disabled=true;
- statusText.textContent="李先生 AI 正在思考...";
+
+ // 开始计时
+ thinkingStartedAt=Date.now();
+ updateThinkingTime();
+ thinkingTimer=setInterval(updateThinkingTime,100);
+
+ let requestSucceeded=false;
 
  try{
   const response=await fetch(API_URL,{
@@ -175,14 +204,24 @@ async function sendMessage(){
 
   addMessage("assistant",reply);
   history.push({role:"assistant",content:reply});
-  statusText.textContent="回答完成";
+  requestSucceeded=true;
 
  }catch(error){
   const errorText="连接失败："+error.message;
   addMessage("assistant",errorText);
   history.pop();
-  statusText.textContent="连接异常";
+
  }finally{
+  // 停止计时并显示最终耗时
+  const elapsed=stopThinkingTimer();
+  const finalTime=formatThinkingTime(elapsed);
+
+  if(requestSucceeded){
+   statusText.textContent="回答完成 · 用时 "+finalTime;
+  }else{
+   statusText.textContent="连接异常 · 等待 "+finalTime;
+  }
+
   send.disabled=false;
  }
 }
